@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>M. Dashwanth Ram – Video Editor Portfolio</title>
+  <meta name="description" content="Portfolio website for M. Dashwanth Ram – Fast-cut video editor & vlog specialist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;            /* Dark background */
+      --bg-soft: #0f1115;       /* Card background */
+      --text: #ffffff;          /* Primary text */
+      --muted: #b8c2cc;        /* Muted text */
+      --accent: #32A6FF;        /* Neon blue */
+      --accent-2: #5ad2ff;      /* Lighter accent */
+      --ring: rgba(50,166,255,.35);
+      --radius: 18px;
+      --shadow: 0 10px 40px rgba(0,0,0,.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+
+    /* Global containers */
+    .container { width: min(1150px, 92%); margin: 0 auto; }
+    section { padding: 84px 0; position: relative; }
+    h1,h2,h3 { font-family: Montserrat, Poppins, sans-serif; letter-spacing:.2px; }
+    h2 { font-size: clamp(28px, 3vw, 38px); margin: 0 0 22px; }
+    p { line-height: 1.7; color: var(--muted); }
+
+    /* Top Nav */
+    .nav { position: fixed; inset: 0 0 auto 0; height: 68px; display:flex; align-items:center; z-index: 60; background: rgba(10,10,10,.55); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav .container { display:flex; align-items:center; justify-content: space-between; }
+    .brand { display:flex; gap:10px; align-items:center; font-weight:800; font-family: Montserrat; }
+    .brand .dot { width:10px; height:10px; border-radius:50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+    .brand span { font-weight:800; letter-spacing:.4px; }
+    .nav a { color:#dfe7ee; text-decoration:none; margin-left: 22px; font-weight: 500; }
+    .nav a:hover { color:#fff; }
+    .cta { padding: 10px 16px; border-radius: 999px; border:1px solid var(--accent); color:#fff; background: linear-gradient(180deg, rgba(50,166,255,.25), rgba(50,166,255,.08)); box-shadow: 0 0 0 6px var(--ring); }
+
+    /* Hero */
+    .hero { padding-top: 110px; min-height: 88vh; display:grid; place-items:center; position:relative; overflow:hidden; }
+    .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter: saturate(1.15) brightness(.55) contrast(1.05); }
+    .hero .overlay { position:absolute; inset:0; background: radial-gradient(60% 60% at 50% 50%, rgba(50,166,255,.25), transparent 60%); pointer-events:none; }
+    .hero .content { position:relative; z-index: 2; text-align:center; padding: 40px 0; }
+    .kicker { color: var(--accent-2); font-weight:600; letter-spacing:.12em; text-transform: uppercase; font-size: 12px; }
+    .title { font-family: Montserrat; font-size: clamp(36px, 6vw, 68px); margin: 10px auto 14px; line-height: 1.06; font-weight: 800; }
+    .subtitle { font-size: clamp(14px, 2.2vw, 18px); color:#c8d3dd; margin-bottom: 30px; }
+    .hero .buttons { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(255,255,255,.12); color:#fff; text-decoration:none; padding: 12px 18px; border-radius: 12px; background: rgba(255,255,255,.03); box-shadow: var(--shadow); }
+    .btn.primary { border-color: var(--accent); background: linear-gradient(180deg, #32A6FF33, #32A6FF14); box-shadow: 0 8px 30px rgba(50,166,255,.25); }
+
+    /* About */
+    .about { background: radial-gradient(80% 120% at 50% 0%, rgba(50,166,255,.08), transparent 50%); }
+    .about-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items:center; }
+    .about .card { background: var(--bg-soft); border:1px solid rgba(255,255,255,.06); padding: 26px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .profile { width:100%; aspect-ratio: 1 / 1.2; background: linear-gradient(180deg, #10131a, #0b0d12); border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); display:grid; place-items:center; color:#7b8794; position: relative; overflow:hidden; }
+    .profile::after { content:"Upload your portrait here"; position:absolute; bottom:12px; font-size:12px; color:#9fb6c9; opacity:.75; }
+
+    /* Showreel */
+    .video-wrap { position:relative; border-radius: var(--radius); overflow:hidden; border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); }
+    .video-wrap::before { content:""; position:absolute; inset:-1px; border-radius: inherit; padding: 1px; background: linear-gradient(120deg, transparent, rgba(50,166,255,.6), transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    iframe { width:100%; aspect-ratio: 16 / 9; display:block; }
+
+    /* Portfolio grid */
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .tile { grid-column: span 4; position:relative; border-radius: 14px; overflow:hidden; height: 210px; background: #0f141b; border:1px solid rgba(255,255,255,.06); }
+    .tile img { width:100%; height:100%; object-fit:cover; filter: saturate(1.15) contrast(1.05); opacity:.85; }
+    .tile .hover { position:absolute; inset:0; display:grid; place-items:center; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(10,10,10,.7)); color:#fff; opacity:0; transition: opacity .25s ease; text-align:center; padding: 12px; }
+    .tile:hover .hover { opacity:1; }
+    .pill { display:inline-flex; align-items:center; gap:8px; font-size:12px; color:#dbeafe; border:1px solid var(--accent); border-radius:999px; padding:6px 10px; background: rgba(50,166,255,.1); }
+
+    /* Style steps */
+    .steps { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; }
+    .step { background: var(--bg-soft); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .step h3 { margin: 8px 0 6px; font-size: 16px; }
+    .step p { font-size: 14px; }
+    .icon { width: 28px; height: 28px; display:inline-grid; place-items:center; border-radius: 10px; background: rgba(50,166,255,.12); border:1px solid rgba(50,166,255,.35); }
+
+    /* Tools */
+    .tools { display:flex; flex-wrap:wrap; gap:12px; }
+    .badge { border:1px solid rgba(255,255,255,.12); background: #0e1218; color:#d4e7ff; border-radius: 12px; padding: 10px 14px; }
+
+    /* Contact */
+    .contact { display:grid; grid-template-columns: 1.1fr .9fr; gap: 28px; }
+    form { background: var(--bg-soft); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 22px; }
+    label { font-size: 12px; color:#9fb6c9; display:block; margin: 10px 0 6px; }
+    input, textarea { width:100%; padding: 12px 14px; border-radius: 10px; border:1px solid rgba(255,255,255,.12); background:#0c0f14; color:#fff; outline:none; }
+    textarea { min-height: 120px; resize: vertical; }
+    .send { margin-top: 16px; width:100%; }
+
+    /* Footer */
+    footer { border-top:1px solid rgba(255,255,255,.08); background: #07090d; padding: 26px 0; color:#96a3b2; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(14px) scale(.995); transition: all .6s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .about-grid, .contact { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .tile { grid-column: span 6; }
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container">
+      <div class="brand"><span class="dot"></span><span>M. Dashwanth Ram</span></div>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#showreel">Showreel</a>
+        <a href="#work">Portfolio</a>
+        <a href="#style">Style</a>
+        <a href="#contact" class="cta">Let's Work Together</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home" aria-label="Hero – fast paced montage background">
+    <!-- Replace src with your montage mp4; keep muted/autoplay/playsinline for mobile -->
+    <video id="bgVideo" autoplay muted loop playsinline poster="" aria-hidden="true">
+      <!-- <source src="/assets/montage.mp4" type="video/mp4" /> -->
+    </video>
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="content container reveal">
+      <div class="kicker">Fast‑Cut Editor • Vlog Specialist</div>
+      <h1 class="title">I Turn Moments Into Motion</h1>
+      <p class="subtitle">Fast‑paced, energetic, modern – with cinematic vlog style & tight music sync.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#showreel">▶ Watch My Showreel</a>
+        <a class="btn" href="#work">See Projects</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="container about-grid">
+      <div class="card reveal">
+        <h2>About Me</h2>
+        <p><strong>M. Dashwanth Ram</strong> is a video editor who brings energy, rhythm, and storytelling into every project. Specializing in <strong>fast‑cut vlogs</strong>, I craft edits that feel alive and visually engaging. I edit in <strong>Adobe Premiere Pro</strong> and enhance visuals and thumbnails with <strong>Photoshop</strong>.</p>
+        <p>Available for vlog edits, travel films, aftermovies, reels/shorts, and creator packages.</p>
+        <div class="tools" style="margin-top:14px;">
+          <span class="badge">Premiere Pro</span>
+          <span class="badge">Photoshop</span>
+          <span class="badge">Beat Sync</span>
+          <span class="badge">Color Tweaks</span>
+          <span class="badge">Sound Design</span>
+        </div>
+      </div>
+      <div class="profile reveal" aria-label="Portrait placeholder">
+        <!-- Replace with <img src="/your-portrait.jpg" alt="M. Dashwanth Ram portrait" /> -->
+        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWREEL -->
+  <section id="showreel">
+    <div class="container">
+      <h2 class="reveal">Showreel 2025</h2>
+      <div class="video-wrap reveal">
+        <!-- Replace the src with your YouTube/GDrive embed link -->
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" title="Showreel 2025 – M. Dashwanth Ram" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO GRID -->
+  <section id="work">
+    <div class="container">
+      <h2 class="reveal">Selected Projects</h2>
+      <div class="grid">
+        <!-- Repeatable tile; replace images and links -->
+        <a class="tile reveal" href="#" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&w=1200&auto=format&fit=crop" alt="Travel Vlog – Goa 2024 thumbnail"/>
+          <div class="hover">
+            <div>
+              <div class="pill">▶ Travel Vlog – Goa 2024</div>
+            </div>
+          </div>
+        </a>
+        <a class="tile reveal" href="#" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1532978637196-6c24f2e5b328?q=80&w=1200&auto=format&fit=crop" alt="College Fest Aftermovie thumbnail"/>
+          <div class="hover"><div class="pill">▶ College Fest Aftermovie</div></div>
+        </a>
+        <a class="tile reveal" href="#" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Food Vlog Series thumbnail"/>
+          <div class="hover"><div class="pill">▶ Food Vlog Series</div></div>
+        </a>
+        <a class="tile reveal" href="#" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1488329369871-7a6343e1404b?q=80&w=1200&auto=format&fit=crop" alt="Creator Reels Pack thumbnail"/>
+          <div class="hover"><div class="pill">▶ Creator Reels Pack</div></div>
+        </a>
+        <a class="tile reveal" href="#" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1495231916356-a86217efff12?q=80&w=1200&auto=format&fit=crop" alt="Fitness Vlog thumbnail"/>
+          <div class="hover"><div class="pill">▶ Fitness Vlog</div></div>
+        </a>
+        <a class="tile reveal" href="#" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1552083375-1447ce886485?q=80&w=1200&auto=format&fit=crop" alt="Event Aftermovie thumbnail"/>
+          <div class="hover"><div class="pill">▶ Event Aftermovie</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLE / WORKFLOW -->
+  <section id="style" class="about">
+    <div class="container">
+      <h2 class="reveal">My Editing Style</h2>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="icon">⚡</div>
+          <h3>Fast Rhythm Cuts</h3>
+          <p>High‑energy pacing with tight trims to keep the story moving.</p>
+        </div>
+        <div class="step reveal">
+          <div class="icon">🎵</div>
+          <h3>Music Beat Sync</h3>
+          <p>Cuts and transitions locked to the beat for satisfying rhythm.</p>
+        </div>
+        <div class="step reveal">
+          <div class="icon">🧭</div>
+          <h3>Smooth Travel Transitions</h3>
+          <p>Whips, match cuts, and motion blends for seamless flow.</p>
+        </div>
+        <div class="step reveal">
+          <div class="icon">🎨</div>
+          <h3>Color Enhancements</h3>
+          <p>Quick Photoshop‑assisted tweaks for punchy thumbnails & frames.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact">
+      <div class="reveal">
+        <h2>Let’s Work Together</h2>
+        <p>Email: <a href="mailto:dashwanth@example.com" style="color:var(--accent)">dashwanth@example.com</a></p>
+        <p>Instagram: <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener" style="color:var(--accent)">@yourhandle</a></p>
+        <p>Prefer WhatsApp? Add a <code>wa.me</code> link here.</p>
+      </div>
+      <form class="reveal" onsubmit="submitForm(event)">
+        <label for="name">Your Name</label>
+        <input id="name" name="name" placeholder="Client / Brand" required />
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="name@email.com" required />
+        <label for="msg">Project Details</label>
+        <textarea id="msg" name="message" placeholder="Tell me about your vlog or video project…" required></textarea>
+        <button class="btn primary send" type="submit">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+      <div>© <span id="year"></span> M. Dashwanth Ram • Video Editor</div>
+      <div style="opacity:.7">Built with ❤️ — Dark • Neon Blue</div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for reveal-on-scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('show'))
+    }, { threshold: .14 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple form handler (opens mailto with form data)
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const msg = document.getElementById('msg').value;
+      const subject = encodeURIComponent('Project Inquiry – ' + name);
+      const body = encodeURIComponent(`From: ${name} <${email}>\n\n${msg}`);
+      window.location.href = `mailto:dashwanth@example.com?subject=${subject}&body=${body}`;
+    }
+
+    // Optional: set a background video programmatically if you host it later
+    // document.getElementById('bgVideo').src = '/assets/montage.mp4';
+  </script>
+</body>
+</html>
